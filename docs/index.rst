@@ -18,4 +18,9 @@ Each change gets a new assets/vNNNN folder. Keep the old folders so old links ke
 Building these docs
 -------------------
 
-The docs build on Read the Docs with Sphinx. The settings live in .readthedocs.yaml and docs/conf.py.
+The docs build on Read the Docs with Sphinx. The settings live in .readthedocs.yaml and docs/conf.py. On every build, docs/links.rst is made from the html files in assets/.
+
+.. toctree::
+   :maxdepth: 1
+
+   links
