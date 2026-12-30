@@ -16,6 +16,9 @@ html_extra_path = ["_extra"]
 
 os.makedirs(os.path.join(os.path.dirname(__file__), "_extra", "assets"), exist_ok=True)
 
+TOTAL_VERSIONS = 2500
+NAMES = ["app.html", "aeos-v4.html"]
+
 
 def write_links(app):
     src = app.srcdir
@@ -23,20 +26,30 @@ def write_links(app):
     if not os.path.isdir(assets):
         return
     extra = os.path.join(src, "_extra")
-    versions = sorted(d for d in os.listdir(assets) if d.startswith("v") and os.path.isdir(os.path.join(assets, d)))
-    out = ["CDN html links", "=============", "", "Links to every html file in the assets folder. Each one opens on these docs.", ""]
-    for v in versions:
-        files = sorted(f for f in os.listdir(os.path.join(assets, v)) if f.endswith(".html"))
-        if not files:
-            continue
-        shutil.rmtree(os.path.join(extra, "assets", v), ignore_errors=True)
-        os.makedirs(os.path.join(extra, "assets", v), exist_ok=True)
+    shutil.rmtree(os.path.join(extra, "assets"), ignore_errors=True)
+    templates = {}
+    for n in NAMES:
+        p = os.path.join(assets, "v0001", n)
+        if os.path.isfile(p):
+            templates[n] = open(p).read()
+    out = ["CDN html links", "=============", "", "Links to every html file. Each one opens on these docs.", ""]
+    for i in range(1, TOTAL_VERSIONS + 1):
+        v = "v%04d" % i
+        d = os.path.join(extra, "assets", v)
+        os.makedirs(d, exist_ok=True)
         out.append(v)
         out.append("-" * len(v))
         out.append("")
-        for f in files:
-            shutil.copyfile(os.path.join(assets, v, f), os.path.join(extra, "assets", v, f))
-            out.append("* `" + v + "/" + f + " <assets/" + v + "/" + f + ">`_")
+        for n in NAMES:
+            real = os.path.join(assets, v, n)
+            if os.path.isfile(real):
+                shutil.copyfile(real, os.path.join(d, n))
+            elif n in templates:
+                html = templates[n].replace("/assets/v0001/", "/assets/" + v + "/")
+                open(os.path.join(d, n), "w").write(html)
+            else:
+                continue
+            out.append("* `" + v + "/" + n + " <assets/" + v + "/" + n + ">`_")
         out.append("")
     open(os.path.join(src, "links.rst"), "w").write("\n".join(out))
 
