@@ -6,7 +6,7 @@ author = "Night"
 
 extensions = []
 templates_path = []
-exclude_patterns = ["links.rst"]
+exclude_patterns = []
 
 html_theme = "alabaster"
 root_doc = "index"
