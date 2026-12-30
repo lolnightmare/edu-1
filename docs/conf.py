@@ -14,6 +14,8 @@ root_doc = "index"
 
 html_extra_path = ["_extra"]
 
+os.makedirs(os.path.join(os.path.dirname(__file__), "_extra", "assets"), exist_ok=True)
+
 
 def write_links(app):
     src = app.srcdir
