@@ -33,6 +33,7 @@ def write_links(app):
         if os.path.isfile(p):
             templates[n] = open(p).read()
     out = ["CDN html links", "=============", "", "Links to every html file. Each one opens on these docs.", ""]
+    urls = []
     for i in range(1, TOTAL_VERSIONS + 1):
         v = "v%04d" % i
         d = os.path.join(extra, "assets", v)
@@ -50,8 +51,10 @@ def write_links(app):
             else:
                 continue
             out.append("* `" + v + "/" + n + " <assets/" + v + "/" + n + ">`_")
+            urls.append("https://edu-1.readthedocs.io/en/latest/assets/" + v + "/" + n)
         out.append("")
     open(os.path.join(src, "links.rst"), "w").write("\n".join(out))
+    open(os.path.join(extra, "links.txt"), "w").write("\n".join(urls) + "\n")
 
 
 def setup(app):
